@@ -15,10 +15,16 @@ class MainPage(BasePage):
 
     @allure.step("Клик на кнопку Заказать(низ)")
     def click_order_button_bottom(self):
-        self.scroll_to_element(MainPageLocators.BOTTOM_ORDER_BUTTON)
-        self.wait_for_element(MainPageLocators.BOTTOM_ORDER_BUTTON)
-        self.click_on_element(MainPageLocators.BOTTOM_ORDER_BUTTON)
+        self.scroll_to_element_and_click(MainPageLocators.BOTTOM_ORDER_BUTTON)
     
+    @allure.step("Кликнуть на кнопку заказать")
+    def click_order_button(self, button_type="top"):
+        if button_type == "top":
+            self.click_order_button_top()
+        elif button_type == "bottom":
+            self.click_order_button_bottom()
+        else:
+            raise ValueError(f"Неизвестный тип кнопки: {button_type}")
     
     @allure.step("Переключиться на новое окно")
     def switch_to_new_window(self):
@@ -31,7 +37,7 @@ class MainPage(BasePage):
     
     @allure.step("Переход по клику на логотип Яндекс")
     def click_yandex_logo(self):
-        self.click_on_element(MainPageLocators.YANDEX_LOGO)
+        self.scroll_to_element_and_click(MainPageLocators.YANDEX_LOGO)
 
         
 

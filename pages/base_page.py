@@ -43,26 +43,24 @@ class BasePage():
     def get_text_on_element(self, locator, timeout =10):
         element = self.wait_for_element(locator, timeout)
         return element.text
-    
-    @allure.step("Проверка наличия текста у атрибута элемента")
-    def wait_for_attribute(self, locator, attribute, value, timeout =10):
-        return WebDriverWait(self.driver, timeout).until(EC.text_to_be_present_in_element_attribute(locator, attribute, value))
-    
-    @allure.step("Элемент отсутствует на странице")
-    def is_element_not_present(self, locator, timeout =10):
-        try:
-            WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator))
-            return False
-        except:
-            return True
         
     @allure.step("Закрыть cookie баннер")
-    def close_cookie_banner(self):
+    def close_cookie_banner(self, timout =10):
         try:
-            cookie_button = WebDriverWait(self.driver, 2).until(EC.element_to_be_clickable((By.XPATH, "//button[contains(text(), 'да все привыкли')]")))
+            cookie_button = WebDriverWait(self.driver, timout).until(EC.element_to_be_clickable((By.XPATH, "//button[contains(text(), 'да все привыкли')]")))
             self.driver.execute_script("arguments[0].click();", cookie_button)
-            time.sleep(0.3)
             return True
         except:
             return False
         
+    @allure.step("Скролл к элементу и клик")
+    #шаг добавлен из-за конфликта перекрытия некоторых кнопок хедером
+    def scroll_to_element_and_click(self, locator):
+        element = self.wait_for_element(locator)
+        
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', inline: 'center'});", 
+            element
+        )
+        self.wait_until_clickable(locator, timeout=10)
+        self.driver.execute_script("arguments[0].click();", element)   

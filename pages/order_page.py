@@ -48,4 +48,4 @@ class OrderPage(BasePage):
 
     @allure.step("Клик на логотип Самокат")
     def click_scooter_logo(self):
-        self.click_on_element(MainPageLocators.SCOOTER_LOGO)
+        self.scroll_to_element_and_click(MainPageLocators.SCOOTER_LOGO)

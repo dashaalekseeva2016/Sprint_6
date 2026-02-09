@@ -25,14 +25,11 @@ class TestOrder:
         main_page = MainPage(driver)
         order_page = OrderPage(driver)
         
-        if order_button == "top":
-            main_page.click_order_button_top()
-        else:
-            main_page.click_order_button_bottom()
+        main_page.click_order_button(order_button)
         
         order_page.order_first_step(user_data)
         order_page.order_second_step(user_data)
         order_page.confirm_order()
-        order_page.get_order_status()
+        order_status = order_page.get_order_status()
         
-        assert order_page.get_order_status()
+        assert "Посмотреть статус" in order_status
