@@ -4,7 +4,6 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 import allure
 from pages.base_page import BasePage
 from locators.order_page_locators import OrderPageLocators
-from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.by import By
 from locators.main_page_locators import MainPageLocators
 

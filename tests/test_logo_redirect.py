@@ -1,4 +1,3 @@
-import pytest
 import allure
 import sys
 import os

@@ -9,6 +9,7 @@ from data.faq_data import QuestionsTestData
 
 class TestFAQ:
     @allure.description("Проверка ответов на вопросы раздела FAQ")
+    @allure.title("Проверка соответствия текста вопроса тексту ответа раздела FAQ")
     @pytest.mark.parametrize("question_number", [1, 2, 3, 4, 5, 6, 7, 8])
     def test_faq_questions(self, driver, question_number):
         
